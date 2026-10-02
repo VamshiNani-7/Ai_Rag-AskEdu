@@ -1,105 +1,81 @@
-<<<<<<< HEAD
-# 🎓 AskEdu — AI Chatbot for Student Learning Using RAG and LLMs
+# CodeMentor
 
-> Upload your notes → Ask questions → Get explained like a teacher!
+**AI Coding Learning Assistant using RAG and LLMs**
 
-Built by **U Vamshi** | Roll No: 23515-CS-012  
-Avanthi Institute of Engineering & Technology (ASRA)  
-Diploma in Computer Science | 2024-2025
+CodeMentor is a Django web application for diploma students learning programming. It answers coding questions like a patient teacher, explains the reasoning, and provides runnable code examples.
 
----
+## Features
 
-## 🚀 What is AskEdu?
+- Ask coding questions with or without uploaded notes.
+- Upload PDF or TXT notes for temporary, session-scoped retrieval.
+- Use relevant note passages as context through a lightweight RAG flow.
+- Fall back to the Gemini model's general coding knowledge when notes are unavailable or irrelevant.
+- Receive structured responses with `Explanation`, `Code Example`, and `Why It Works` sections.
+- Use a responsive dark glassmorphism interface on desktop or mobile.
+- Get friendly validation, API failure, and rate-limit messages.
 
-AskEdu is an AI-powered study companion that:
-- 📄 Reads your uploaded PDF notes
-- 🤖 Answers your questions based on YOUR notes
-- 👨‍🏫 Explains like a teacher — simple, clear, with examples
-- 💻 Gives tech stack advice for student projects
-- 🆓 Completely FREE to use
+## Stack
 
----
+- Django 5.2
+- HTML, CSS, and JavaScript
+- OpenRouter with a configurable free model
+- PyPDF for PDF extraction
+- SQLite for Django session support
+- In-process temporary note storage, with no notes database
 
-## 🛠️ Tech Stack
+## Run locally
 
-| Technology | Purpose |
-|---|---|
-| Python 3.9+ | Core language |
-| Streamlit | Web UI |
-| LangChain | RAG pipeline |
-| Google Gemini API | LLM (answer generation) |
-| ChromaDB | Vector database |
-| HuggingFace sentence-transformers | Text embeddings |
-| PyMuPDF | PDF text extraction |
-
----
-
-## 📁 Project Structure
-
-```
-AskEdu/
-│
-├── app.py                  # Main Streamlit application
-├── document_processor.py   # PDF loading and chunking
-├── embedding_engine.py     # Vector embeddings + ChromaDB
-├── rag_pipeline.py         # RAG pipeline + Gemini LLM
-├── tech_advisor.py         # Tech stack advisory module
-├── .env                    # API keys (never share this!)
-├── requirements.txt        # Python dependencies
-├── README.md               # This file
-└── chroma_db/              # Auto-created: vector storage
-```
-
----
-
-## ⚙️ Setup Instructions
-
-### Step 1: Clone or Download the Project
-```bash
-# Create project folder
-mkdir AskEdu
-cd AskEdu
-```
-
-### Step 2: Create Virtual Environment
 ```bash
 python -m venv venv
-
-# Activate on Windows
-venv\Scripts\activate
-
-# Activate on Mac/Linux
 source venv/bin/activate
-```
-
-### Step 3: Install Dependencies
-```bash
 pip install -r requirements.txt
+cp .env.example .env
+python manage.py migrate
+python manage.py runserver
 ```
 
-### Step 4: Set Up API Key
-Create a `.env` file in the project root:
-```
-GEMINI_API_KEY=your_gemini_api_key_here
-```
-Get your free API key at: https://ai.google.dev/
+Open `http://127.0.0.1:8000/`.
 
-### Step 5: Run the App
+Add a free Google AI Studio key to `.env`:
+
+```env
+OPENROUTER_API_KEY=your_openrouter_key
+OPENROUTER_MODEL=cohere/north-mini-code:free
+```
+
+`GEMINI_API_KEY` is also accepted for compatibility. Keep `.env` private.
+
+## Test
+
 ```bash
-streamlit run app.py
+python manage.py check
+python manage.py test assistant
 ```
 
-Open your browser at: **http://localhost:8501**
+The test suite covers homepage rendering, TXT note upload and retrieval for the sample even-or-odd question, and empty-question validation.
 
----
+## Project structure
 
-## 🎯 How to Use AskEdu
+```text
+coding_assistant/
+  settings.py
+  urls.py
+  wsgi.py
+assistant/
+  ai_service.py
+  note_store.py
+  views.py
+  urls.py
+  tests.py
+templates/index.html
+static/css/app.css
+static/js/app.js
+manage.py
+```
 
-1. **Upload your PDF notes** using the sidebar
-2. Wait for processing (usually 10-20 seconds)
-3. **Type your question** in the chat box
-4. Get a **teacher-style explanation** instantly!
+## Design notes
 
+<<<<<<< HEAD
 ### Example Questions You Can Ask:
 - *"Explain what is a database in simple terms"*
 - *"What is the OSI model?"*
@@ -151,3 +127,6 @@ This project is developed for Final year Project of Diploma
 =======
 # Ai-Rag
 >>>>>>> origin/main
+=======
+Uploaded notes are kept only in process memory for the current session, as requested. For a multi-worker production deployment, replace `assistant.note_store` with a shared cache or database-backed document store. The included `runserver` command is for development; use a production WSGI/ASGI server and HTTPS for deployment.
+>>>>>>> 8d2a06d (After first Changes)

@@ -1,0 +1,94 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080c18">
+  <title>CodeMentor | AI Coding Learning Assistant</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="CodeMentor home">
+        <span class="brand-mark">&lt;/&gt;</span>
+        <span><strong>CodeMentor</strong><small>AI coding learning assistant</small></span>
+      </a>
+      <div class="status-pill"><span class="status-dot"></span> AI tutor online</div>
+    </header>
+
+    <section class="workspace">
+      <aside class="sidebar glass-panel">
+        <div class="eyebrow">Your learning desk</div>
+        <h1>Build understanding,<br><em>not just code.</em></h1>
+        <p class="muted">Ask coding questions in plain language. Your notes add context when they have the answer.</p>
+
+        <form id="upload-form" class="upload-card" enctype="multipart/form-data">
+          {% csrf_token %}
+          <div class="upload-icon">↥</div>
+          <div>
+            <strong>Bring your notes</strong>
+            <span>PDF or TXT, up to 5 MB</span>
+          </div>
+          <label class="file-picker">Choose file<input id="notes-file" type="file" name="notes" accept=".pdf,.txt"></label>
+          <button class="button button-primary" type="submit">Add to knowledge</button>
+          <div id="upload-message" class="form-message" role="status"></div>
+        </form>
+
+        <div class="notes-status">
+          <div class="section-label">Current context</div>
+          <div id="notes-state" class="context-row {% if notes %}active{% endif %}">
+            <span class="context-icon">✦</span>
+            <span id="notes-name">{% if notes %}{{ notes.filename }}{% else %}No notes loaded{% endif %}</span>
+            <button id="clear-notes" class="icon-button" type="button" title="Remove uploaded notes" aria-label="Remove uploaded notes">×</button>
+          </div>
+          <p id="context-copy" class="tiny">{% if notes %}Relevant passages will be included automatically.{% else %}I will answer from general coding knowledge.{% endif %}</p>
+        </div>
+
+        <div class="sample-box">
+          <span class="section-label">Try a starter question</span>
+          <button class="sample-question" type="button" data-question="Write a Python program to check whether a number is even or odd">Write Python program for even or odd <span>→</span></button>
+        </div>
+      </aside>
+
+      <section class="chat-panel">
+        <div class="chat-heading">
+          <div>
+            <div class="eyebrow">Study session / 01</div>
+            <h2>What are you working on?</h2>
+          </div>
+          <div class="teacher-badge"><span>✦</span> Teacher mode</div>
+        </div>
+
+        <div id="chat-feed" class="chat-feed" aria-live="polite">
+          <article class="message assistant-message welcome-message">
+            <div class="avatar tutor-avatar">✦</div>
+            <div class="message-body">
+              <div class="message-meta"><strong>CodeMentor</strong><span>Just now</span></div>
+              <div class="message-content">
+                <p>Hi, I’m your coding teacher. Ask me anything from <strong>“what is a loop?”</strong> to <strong>“debug this function.”</strong></p>
+                <p>I’ll explain the idea step by step, show runnable code, and tell you <em>why</em> it works.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div id="error-banner" class="error-banner" role="alert"></div>
+        <form id="ask-form" class="composer">
+          {% csrf_token %}
+          <textarea id="question" rows="1" maxlength="4000" placeholder="Ask a coding question..." aria-label="Coding question"></textarea>
+          <div class="composer-footer">
+            <span>Shift + Enter for a new line</span>
+            <button id="ask-button" class="send-button" type="submit" aria-label="Send question">↗</button>
+          </div>
+        </form>
+        <p class="privacy-note">Your uploaded notes stay temporary and are kept only for this session.</p>
+      </section>
+    </section>
+  </main>
+  <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>
