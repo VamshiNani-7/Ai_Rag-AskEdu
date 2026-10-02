@@ -143,12 +143,11 @@ Open your browser at: **http://localhost:8501**
 
 ## 📝 License
 
-This project is developed for academic purposes at  
-Avanthi Institute of Engineering & Technology (ASRA).
+This project is developed for Final year Project of Diploma
 
 ---
 
-*Made with ❤️ by U Vamshi for the love of learning*
+*Done By Vamshi *
 =======
 # Ai-Rag
 >>>>>>> origin/main
