@@ -1,0 +1,19 @@
+# Secrets
+.env
+.env.*
+
+# Python environment and cache
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local database / generated index
+chroma_db/
+*.sqlite3
+*.db
+*.bin
+
+# Editor files
+.vscode/
+.DS_Store
