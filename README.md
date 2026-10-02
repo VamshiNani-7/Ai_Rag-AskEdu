@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # 🎓 AskEdu — AI Chatbot for Student Learning Using RAG and LLMs
 
 > Upload your notes → Ask questions → Get explained like a teacher!
@@ -148,3 +149,6 @@ Avanthi Institute of Engineering & Technology (ASRA).
 ---
 
 *Made with ❤️ by U Vamshi for the love of learning*
+=======
+# Ai-Rag
+>>>>>>> origin/main
