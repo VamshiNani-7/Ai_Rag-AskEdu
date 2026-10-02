@@ -1,4 +1,4 @@
-# CodeMentor
+# AskEduu
 
 **AI Coding Learning Assistant using RAG and LLMs**
 
