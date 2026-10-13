@@ -36,7 +36,7 @@ python manage.py runserver
 
 Open `http://127.0.0.1:8000/`.
 
-Add a free Google AI Studio key to `.env`:
+Add a free Google AI Studio key or you can use free llms providers like openrouter and huggingface to `.env`:
 
 ```env
 OPENROUTER_API_KEY=your_openrouter_key
